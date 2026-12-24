@@ -90,12 +90,16 @@ from (`https://models.dev/api.json`):
 - provider `npm` = `@ai-sdk/openai-compatible`; `api` =
   `https://token-plan.maas.qwencloudapi.com/compatible-mode/v1`
 - `@ai-sdk/openai-compatible@2.0.55` ships only `/chat/completions` and
-  `/completions` endpoint literals in `dist/` — **no `/responses`**.
+  `/completions` endpoint literals in `dist/` — **no `/responses`**. That is a
+  property of **that package**, not of the provider: the provider also offers
+  `responses` and `messages` via other SDKs — see the correction in the recheck
+  log below.
 
 So the `.opencode/opencode.jsonc` pins (`alibaba-token-plan/qwen4-max`,
-`alibaba-token-plan/qwen3.8-flash`) ride a Chat-Completions-only path, and
+`alibaba-token-plan/qwen3.8-flash`) ride the **currently-selected**
+Chat-Completions path (`recommended_api: chat-completions`), and
 `websearch: deny` / `webfetch: deny` on `team-lead` and `team-orchestrator` are
-**hard** boundaries against the server-side tools as configured today. The custom
+**hard** boundaries against the server-side tools **as selected today**. The custom
 `qwencloud` block in the same file is Anthropic-shaped (`@ai-sdk/anthropic`
 against `/apps/anthropic/v1`), which the table puts on the declared-in-`tools`
 path, not the automatic one.
@@ -107,14 +111,37 @@ definition, and it flips if that path ever moves to the Responses API.
 **Recheck log — 2026-12-24, coordinator pin `qwen3.8-max` → `qwen4-max`.** Re-fetched
 `https://models.dev/api.json`: provider `alibaba-token-plan` still resolves
 `npm = @ai-sdk/openai-compatible`, `api = https://token-plan.maas.qwencloudapi.com/compatible-mode/v1`,
-and `qwen4-max`, `qwen3.8-max`, `qwen3.8-flash` are all present under it. The
-provider path is **per-provider, not per-model**, so a model change within the same
-provider does not alter the endpoint shape and the Chat-Completions conclusion
-carries over unchanged. The `dist/` endpoint-literal finding above was recorded
-against `@ai-sdk/openai-compatible@2.0.55`; that package was not locatable in the
-local caches at recheck time, so the package-level claim is **carried forward from
-the earlier reading, not re-executed** — re-verify it if the provider `npm` or
-version ever changes.
+and `qwen4-max`, `qwen3.8-max`, `qwen3.8-flash` are all present under it. A model
+change within the same provider does not by itself alter the selected endpoint
+shape, so the Chat-Completions conclusion carried over. The `dist/`
+endpoint-literal finding above was recorded against
+`@ai-sdk/openai-compatible@2.0.55`; that package was not locatable in the local
+caches at recheck time, so the package-level claim is **carried forward from the
+earlier reading, not re-executed** — re-verify it if the provider `npm` or version
+ever changes.
+
+**Correction to the framing (same day, raised in review on PR #30).** Saying this
+provider is "Chat-Completions-only" is **wrong**. OpenCode's own per-model catalog
+(`https://models.opencode.ai/experimental/v2.0/api.json`, fetched 2026-12-24)
+lists for `alibaba-token-plan/qwen4-max`:
+
+| API shape | base URL | SDK (`aisdk`) |
+| --- | --- | --- |
+| `chat-completions` | `…/compatible-mode/v1` | `@ai-sdk/openai-compatible` |
+| `responses` | `…/compatible-mode/v1` | `@ai-sdk/openai` |
+| `messages` | `…/apps/anthropic/v1` | `@ai-sdk/anthropic` |
+
+with **`recommended_api: "chat-completions"`.** So the endpoint offers all three
+shapes, and the denies hold **because OpenCode currently selects
+chat-completions** — not because a Responses path is unavailable. The earlier
+"ships only `/chat/completions`, no `/responses`" observation is true *of that one
+npm package*, and was over-read as a property of the provider.
+
+**Consequence:** the containment is **selection-dependent**. Re-verify which API
+OpenCode actually uses whenever the pin, the provider config, either catalog, or
+the OpenCode version changes — a switch to `responses` would make the server-side
+tools reachable and soften `websearch: deny` / `webfetch: deny`. Check
+`recommended_api` and the selected `api` entry, not just the provider's `npm`.
 
 ### Which defs this discussion is even about
 
