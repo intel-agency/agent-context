@@ -92,7 +92,7 @@ from (`https://models.dev/api.json`):
 - `@ai-sdk/openai-compatible@2.0.55` ships only `/chat/completions` and
   `/completions` endpoint literals in `dist/` — **no `/responses`**.
 
-So the `.opencode/opencode.jsonc` pins (`alibaba-token-plan/qwen3.8-max`,
+So the `.opencode/opencode.jsonc` pins (`alibaba-token-plan/qwen4-max`,
 `alibaba-token-plan/qwen3.8-flash`) ride a Chat-Completions-only path, and
 `websearch: deny` / `webfetch: deny` on `team-lead` and `team-orchestrator` are
 **hard** boundaries against the server-side tools as configured today. The custom
@@ -103,6 +103,18 @@ path, not the automatic one.
 **Re-run this check when the provider block, the pin, or the opencode catalog
 entry changes.** The conclusion belongs to the *provider path*, not to the agent
 definition, and it flips if that path ever moves to the Responses API.
+
+**Recheck log — 2026-12-24, coordinator pin `qwen3.8-max` → `qwen4-max`.** Re-fetched
+`https://models.dev/api.json`: provider `alibaba-token-plan` still resolves
+`npm = @ai-sdk/openai-compatible`, `api = https://token-plan.maas.qwencloudapi.com/compatible-mode/v1`,
+and `qwen4-max`, `qwen3.8-max`, `qwen3.8-flash` are all present under it. The
+provider path is **per-provider, not per-model**, so a model change within the same
+provider does not alter the endpoint shape and the Chat-Completions conclusion
+carries over unchanged. The `dist/` endpoint-literal finding above was recorded
+against `@ai-sdk/openai-compatible@2.0.55`; that package was not locatable in the
+local caches at recheck time, so the package-level claim is **carried forward from
+the earlier reading, not re-executed** — re-verify it if the provider `npm` or
+version ever changes.
 
 ### Which defs this discussion is even about
 
