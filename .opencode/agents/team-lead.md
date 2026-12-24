@@ -1,7 +1,7 @@
 ---
 description: Senior lead that owns a workstream end-to-end — reviews plans, assigns work to specialists, enforces the definition of done, and reports status. Invoke to run a feature/epic as the accountable owner.
 mode: all
-model: zai-coding-plan/glm-5.3-flash
+model: alibaba-token-plan/qwen3.8-flash
 color: warning
 temperature: 0.3
 permission:
@@ -13,7 +13,10 @@ permission:
   external_directory: deny
   todowrite: allow
   webfetch: deny          # delegate research to the researcher subagent
-  websearch: deny
+  websearch: deny         # HARD as pinned — alibaba-token-plan reaches opencode over
+                          # Chat Completions, which cannot auto-trigger the model's
+                          # server-side search/scrape. Goes SOFT on any Responses-API
+                          # path; see .agents/rules/qwen-model-builtin-tools.md.
   lsp: deny
   skill: allow            # /safe-commit and other skills
   question: allow         # escalate to human — core coordinator power

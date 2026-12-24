@@ -1,7 +1,7 @@
 ---
 description: Top-of-hierarchy coordinator that splits a large initiative into parallel workstreams and delegates each to a team-lead, managing cross-team dependencies. Invoke for multi-team, program-level efforts too big for a single team-lead.
 mode: primary
-model: zai-coding-plan/glm-5.3
+model: alibaba-token-plan/qwen3.8-max
 color: secondary
 temperature: 0.3
 permission:
@@ -13,7 +13,10 @@ permission:
   external_directory: deny
   todowrite: allow
   webfetch: deny          # delegate research to the researcher subagent
-  websearch: deny
+  websearch: deny         # HARD as pinned — alibaba-token-plan reaches opencode over
+                          # Chat Completions, which cannot auto-trigger the model's
+                          # server-side search/scrape. Goes SOFT on any Responses-API
+                          # path; see .agents/rules/qwen-model-builtin-tools.md.
   lsp: deny
   skill: allow            # /safe-commit and other skills
   question: allow         # escalate to human — core coordinator power

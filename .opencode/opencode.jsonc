@@ -5,8 +5,8 @@
     "AGENTS.md"
   ],
   "default_agent": "orchestrator",
-  "model": "zai-coding-plan/glm-5.3",
-  "small_model": "zai-coding-plan/glm-5.3-flash",
+  "model": "alibaba-token-plan/qwen3.8-max",
+  "small_model": "alibaba-token-plan/qwen3.8-flash",
   "permission": {
     "websearch": "allow",
     "zread": "allow",
