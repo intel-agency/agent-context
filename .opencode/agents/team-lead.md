@@ -13,7 +13,9 @@ permission:
   external_directory: deny
   todowrite: allow
   webfetch: deny          # delegate research to the researcher subagent
-  websearch: deny
+  websearch: deny         # SOFT boundary only: the Token Plan model can search and
+                          # scrape server-side without a client tool call. See
+                          # .agents/rules/qwen-model-builtin-tools.md.
   lsp: deny
   skill: allow            # /safe-commit and other skills
   question: allow         # escalate to human — core coordinator power
