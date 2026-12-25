@@ -38,7 +38,7 @@ is never selected, its variable may be left unset.
 
 | Variable | Used by | Purpose |
 |---|---|---|
-| `ALIBABA_TOKEN_PLAN_API_KEY` | `.opencode/opencode.jsonc` — default `model` / `small_model` (`alibaba-token-plan/qwen3.8-max`, `alibaba-token-plan/qwen3.8-flash`) | **Credential for the shipped defaults.** `alibaba-token-plan` is a built-in catalog provider, so its facade resolves this variable from the environment (or `auth.json`). Required for the default configuration to reach a model. |
+| `ALIBABA_TOKEN_PLAN_API_KEY` | `.opencode/opencode.jsonc` — default `model` / `small_model` (`alibaba-token-plan/qwen4-max`, `alibaba-token-plan/qwen3.8-flash`) | **Credential for the shipped defaults.** `alibaba-token-plan` is a built-in catalog provider, so its facade resolves this variable from the environment (or `auth.json`). Required for the default configuration to reach a model. |
 | `CLINE_API_KEY` | `.opencode/opencode.jsonc` — Cline provider | API key for the Cline (OpenAI-compatible) provider. |
 | `QWENCLOUD_TOKEN_PLAN_API_KEY` | `.opencode/opencode.jsonc` — QwenCloud provider | API key for the custom QwenCloud (Anthropic-compatible, Alibaba Token Plan) provider block. Not used by the shipped defaults, which select the built-in `alibaba-token-plan` provider instead. |
 
