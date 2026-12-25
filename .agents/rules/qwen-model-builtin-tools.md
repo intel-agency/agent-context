@@ -104,9 +104,9 @@ Chat-Completions path (`recommended_api: chat-completions`), and
 against `/apps/anthropic/v1`), which the table puts on the declared-in-`tools`
 path, not the automatic one.
 
-**Re-run this check when the provider block, the pin, or the opencode catalog
-entry changes.** The conclusion belongs to the *provider path*, not to the agent
-definition, and it flips if that path ever moves to the Responses API.
+The conclusion belongs to the *provider path*, not to the agent definition. The
+single authoritative re-verify instruction is the **Consequence** paragraph below
+— it names the full trigger set and what to check.
 
 **Recheck log — 2026-12-24, coordinator pin `qwen3.8-max` → `qwen4-max`.** Re-fetched
 `https://models.dev/api.json`: provider `alibaba-token-plan` still resolves
@@ -137,11 +137,15 @@ chat-completions** — not because a Responses path is unavailable. The earlier
 "ships only `/chat/completions`, no `/responses`" observation is true *of that one
 npm package*, and was over-read as a property of the provider.
 
-**Consequence:** the containment is **selection-dependent**. Re-verify which API
-OpenCode actually uses whenever the pin, the provider config, either catalog, or
-the OpenCode version changes — a switch to `responses` would make the server-side
-tools reachable and soften `websearch: deny` / `webfetch: deny`. Check
-`recommended_api` and the selected `api` entry, not just the provider's `npm`.
+**Consequence — the authoritative re-verify instruction.** The containment is
+**selection-dependent**. Re-verify which API OpenCode actually uses whenever
+**any** of these changes: the model pin, the provider config block, either catalog
+(`models.dev` or `models.opencode.ai`), or the OpenCode version. Check
+**`recommended_api` and the selected `api` entry**, not just the provider's `npm`
+— a switch to `responses` would make the server-side tools reachable and soften
+`websearch: deny` / `webfetch: deny`. A catalog *recommendation* is not an observed
+request: confirming the session's actual choice needs its HTTP session endpoint
+or a request-level trace.
 
 ### Which defs this discussion is even about
 
